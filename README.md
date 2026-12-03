@@ -4,7 +4,7 @@ An ongoing project exploring sample-efficient and computationally efficient appr
 
 The goal is to investigate how domain knowledge, model architecture, and the design of training experiences can improve learning efficiency under limited computational resources.
 
-**Status:** Under development. Preliminary implementations and experiments exist, but large-scale training and systematic evaluation have not yet been completed.
+**Status:** Under development. The unified concrete-action policy and grouped policy distillation have passed preliminary training tests. A larger imitation-learning pilot is underway.
 
 ## What Is Mahjong?
 
@@ -25,6 +25,20 @@ These properties make mahjong an interesting domain for studying decision-making
 The current prototype combines a convolutional neural network (CNN) with a Transformer encoder. Rather than training separate policies for discarding, calling, declaring Riichi, and other actions, the model uses a shared state representation and a unified policy that scores legal action candidates.
 
 The CNN extracts local patterns from numbered tiles, while the Transformer integrates tile information, action history, and global game context. Each legal action is evaluated using its embedding, the relevant contextual tile representation, and the global state representation. A legality mask excludes invalid or padded action candidates.
+
+### Concrete Action Representation
+
+The policy evaluates a variable-length set of concrete legal actions rather than relying on a fixed 46-action output space.
+
+The action representation distinguishes:
+
+- Hand discards (tedashi) and drawn-tile discards (tsumogiri).
+- Red and non-red tile variants.
+- Different tile combinations used in melds.
+- Different types and tile selections of kan.
+- Riichi declarations combined with their associated discards.
+
+A single shared policy network evaluates these candidates. Sequential execution required by the simulator is handled separately from the policy representation.
 
 ```mermaid
 flowchart TD
@@ -86,6 +100,31 @@ Two potential sources of expert demonstrations are considered:
 
 Data collection and model-based supervision are subject to the applicable data and model usage conditions. The effectiveness of these sources will be evaluated experimentally.
 
+#### Grouped Policy Distillation
+
+The current teacher is Mortal-S42. Its action-value estimates are converted into teacher probabilities using a masked softmax with temperature T = 2.0 (PD2).
+
+When multiple concrete actions correspond to the same coarse teacher action, their student probabilities are summed before computing the KL divergence. This avoids imposing arbitrary probability assignments within an action group.
+
+For Riichi declaration and discard, joint teacher probabilities are constructed from the declaration probability and the conditional discard distribution. Existing teacher estimates are reused whenever possible, with supplementary inference for necessary counterfactual decisions.
+
+The CNN-Transformer policy is trained directly from random initialization. No intermediate student model or transfer-learning stage is required.
+
+#### Preliminary Implementation Results
+
+- Environment: RiichiEnv 0.4.11, without engine modifications.
+- Teacher replay audit: 25 matches.
+- Original teacher decisions: 14,781.
+- Unified teacher decisions: 14,582.
+- Native action reconstruction audit: 9,324 decisions across 10 matches.
+- Reconstructed action-set agreement: 9,324 / 9,324.
+- Incorrect semantic additions in the sampled native audit: 0.
+- Preliminary concrete-action policy training completed successfully.
+
+These results validate the implementation on sampled cases, rather than establish exhaustive action-space correctness or competitive playing strength.
+
+The current PD2 imitation-learning pilot uses 1,000 training matches and 128 validation matches. The test split remains unused.
+
 ### 2. Domain-aware Data Augmentation (Optional)
 
 Mahjong contains structural symmetries that can potentially improve sample efficiency. For example, exchanging the character and circle suits preserves many relevant game properties. More general suit permutations and rank reflections require additional care because they may alter dora relationships or scoring patterns.
@@ -125,7 +164,9 @@ The planned evaluation focuses on both playing strength and learning efficiency:
 | Average final placement and placement distribution | Overall playing strength |
 | Hand win rate and deal-in rate | Offensive and defensive performance |
 | Riichi declaration rate and calling rate | Behavioral characteristics |
-| Agreement with expert decisions on held-out games | Imitation learning performance |
+| Grouped KL divergence | Teacher distribution approximation |
+| Teacher action-group agreement | Imitation learning performance |
+| Expected and greedy teacher Q-regret | Teacher-relative decision quality |
 | Performance against existing AI agents | Relative playing strength |
 | Performance on selected game situations | Acquisition of rare strategic skills |
 | Environment interactions and computational cost | Sample and computational efficiency |
@@ -135,7 +176,9 @@ Ablation studies will compare training with and without augmentation, imitation 
 ## Future Work
 
 - Large-scale collection and selection of high-quality expert data.
-- Knowledge distillation from existing mahjong AI agents, potentially using action-value estimates.
+- Scaling grouped policy distillation from existing mahjong AI agents.
+- Integration testing of concrete action execution.
+- Evaluation of sample efficiency and computational efficiency.
 - Comparison of unified and action-specific policy architectures.
 - Comparison of on-policy and off-policy reinforcement learning methods.
 - Evaluation of curriculum learning against standard self-play.
