@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 806" role="img" aria-labelledby="title desc">
+<title id="title">MahjongAI concrete actor–critic</title><desc id="desc">The shared encoder runs once per acting-player view. The actor scores each legal candidate.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#4e6b8a"/></marker></defs>
+<rect width="1200" height="806" rx="14" fill="#ffffff"/>
+<text x="32" y="46" fill="#15253b" font-family="sans-serif" font-size="31" font-weight="700">MahjongAI concrete actor–critic</text>
+<text x="32" y="76" fill="#40556e" font-family="sans-serif" font-size="16" font-weight="400">The shared encoder runs once per acting-player view. The actor scores each legal candidate.</text>
+<rect x="32" y="106" width="264" height="139" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="48" y="133" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Tile features · 34 × 19</text>
+<text x="48" y="158" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Suited tiles: shared 1D CNN</text>
+<text x="48" y="179" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">19 → 128, four residual blocks</text>
+<text x="48" y="200" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Honors: 19 → 128 linear</text>
+<text x="48" y="221" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Add tile identity and token type</text>
+<rect x="322" y="106" width="264" height="139" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="338" y="133" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Global features · 17</text>
+<text x="338" y="158" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Scores, round context, flags</text>
+<text x="338" y="179" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">17 → 128 → 128 MLP with GELU</text>
+<text x="338" y="200" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Add global token type</text>
+<rect x="612" y="106" width="264" height="139" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="628" y="133" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">History · up to 192 × 9</text>
+<text x="628" y="158" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Sum event field embeddings</text>
+<text x="628" y="179" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Sum consumed-tile embeddings</text>
+<text x="628" y="200" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Add position and token type</text>
+<rect x="902" y="106" width="264" height="139" rx="10" fill="#e6f6ed" stroke="#92a9c3"/>
+<text x="918" y="133" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Legal candidates · A × 8</text>
+<text x="918" y="158" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Kind, primary tile, target, mode</text>
+<text x="918" y="179" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Up to four consumed tiles</text>
+<text x="918" y="200" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Pad to A per batch</text>
+<path d="M164 245 V283" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M454 245 V283" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M744 245 V283" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="283" width="844" height="108" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="48" y="310" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Shared Transformer encoder · (35 + history length) × 128</text>
+<text x="48" y="335" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Token order: global, 34 tiles, history. Key-padding mask covers padded history.</text>
+<text x="48" y="356" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Four pre-norm layers, four heads, 512-wide GELU feed-forward, final layer norm.</text>
+<path d="M153 391 V429" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M455 391 V429" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1034 245 V429" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="429" width="244" height="100" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="48" y="456" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Global context · 128</text>
+<text x="48" y="481" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Output at the global token</text>
+<text x="48" y="502" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Used by both actor and critic</text>
+<rect x="312" y="429" width="310" height="100" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="328" y="456" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Tile context · 34 × 128</text>
+<text x="328" y="481" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Gather candidate primary tile or null</text>
+<text x="328" y="502" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Sum contexts for consumed tiles</text>
+<rect x="902" y="429" width="264" height="100" rx="10" fill="#e6f6ed" stroke="#92a9c3"/>
+<text x="918" y="456" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Action embedding</text>
+<text x="918" y="481" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Concatenate five embeddings</text>
+<text x="918" y="502" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">640 → 128, GELU, layer norm</text>
+<path d="M902 224 H887 V475 H623" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="5 3"/>
+<text x="658" y="464" fill="#40556e" font-family="sans-serif" font-size="13" font-weight="400">Candidate tile IDs</text>
+<path d="M154 529 V580" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M238 529 V554 H406 V580" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M467 529 V580" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1034 529 V555 H916 V580" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="580" width="244" height="103" rx="10" fill="#fff3e5" stroke="#92a9c3"/>
+<text x="48" y="607" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Critic · 128 → 1</text>
+<text x="48" y="632" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Linear head on global token</text>
+<text x="48" y="653" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Scalar policy-value estimate</text>
+<rect x="312" y="580" width="854" height="103" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="328" y="607" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Unified actor · 512 → 128 → 1 for each candidate</text>
+<text x="328" y="632" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Concatenate global context, primary tile context, summed consumed context, and action embedding.</text>
+<text x="328" y="653" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Shared MLP with GELU outputs one logit per candidate.</text>
+<path d="M738 683 V714" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="312" y="714" width="854" height="64" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="328" y="741" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Legal-action distribution</text>
+<text x="328" y="766" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Mask padded candidates to −∞. Softmax over the remaining logits for probabilities.</text>
+</svg>

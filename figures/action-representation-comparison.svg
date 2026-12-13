@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 583" role="img" aria-labelledby="title desc">
+<title id="title">Action representation in Mortal and MahjongAI</title><desc id="desc">Example: the same chi orientation can consume either the regular or the red five.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#4e6b8a"/></marker></defs>
+<rect width="1160" height="583" rx="14" fill="#ffffff"/>
+<text x="32" y="46" fill="#15253b" font-family="sans-serif" font-size="31" font-weight="700">Action representation in Mortal and MahjongAI</text>
+<text x="32" y="76" fill="#40556e" font-family="sans-serif" font-size="16" font-weight="400">Example: the same chi orientation can consume either the regular or the red five.</text>
+<rect x="32" y="102" width="1096" height="68" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="48" y="129" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Same game state</text>
+<text x="48" y="154" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">The player to the left offers 4m. The acting player holds a regular 5m, a red 5m, and 6m.</text>
+<path d="M295 170 V205" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M865 170 V205" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="205" width="526" height="84" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="48" y="232" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Mortal v4 · fixed global vocabulary</text>
+<text x="48" y="257" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">The legal mask enables one chi orientation for 4m–5m–6m.</text>
+<text x="48" y="278" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Other legal decisions keep their own fixed slots.</text>
+<rect x="602" y="205" width="526" height="84" rx="10" fill="#e6f6ed" stroke="#92a9c3"/>
+<text x="618" y="232" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">MahjongAI · state-dependent candidates</text>
+<text x="618" y="257" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Enumerate a legal chi with regular 5m + 6m and a legal chi</text>
+<text x="618" y="278" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">with red 5m + 6m. Include other legal choices in the list.</text>
+<path d="M295 289 V322" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M865 289 V322" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="322" width="526" height="84" rx="10" fill="#ecf4fe" stroke="#92a9c3"/>
+<text x="48" y="349" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">One Q-value for that chi label</text>
+<text x="48" y="374" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Mask the 46-slot Q vector and select a label.</text>
+<rect x="602" y="322" width="526" height="84" rx="10" fill="#e6f6ed" stroke="#92a9c3"/>
+<text x="618" y="349" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">One policy logit per concrete chi candidate</text>
+<text x="618" y="374" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Use the same scorer for each candidate and mask padding.</text>
+<path d="M295 406 V440" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M865 406 V440" fill="none" stroke="#4e6b8a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="440" width="526" height="96" rx="10" fill="#fff3e5" stroke="#92a9c3"/>
+<text x="48" y="467" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">Decoder chooses the red five in this position</text>
+<text x="48" y="492" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">If chi is selected, the decoder consumes red 5m + 6m.</text>
+<rect x="602" y="440" width="526" height="96" rx="10" fill="#fff3e5" stroke="#92a9c3"/>
+<text x="618" y="467" fill="#15253b" font-family="sans-serif" font-size="17" font-weight="700">The actor selects the consumed tiles</text>
+<text x="618" y="492" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">If either chi is selected, execute its encoded combination.</text>
+<text x="32" y="561" fill="#40556e" font-family="sans-serif" font-size="15" font-weight="400">Both pipelines keep legality in the game engine. The diagrams show the decision interface and its decoder.</text>
+</svg>

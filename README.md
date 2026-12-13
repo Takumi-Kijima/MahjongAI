@@ -2,9 +2,27 @@
 
 MahjongAI studies how agents learn to play four-player Riichi Mahjong and how to measure that learning. The project compares imitation learning, reinforcement learning from scratch, and curriculum learning in a game with hidden information, chance, and placement-based incentives. A shared CNN–Transformer model scores concrete legal actions and provides a value estimate for reinforcement learning.
 
-**Research status · December 12, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Advanced Strategic Decision Benchmark is planned, and controlled comparisons of learning efficiency remain open.
+**Research status · December 13, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Advanced Strategic Decision Benchmark is planned, and controlled comparisons of learning efficiency remain open.
 
-[Aggregate results and learning curves](docs/research-progress.md)
+[Research results and learning curves](docs/research-progress.md)
+
+## Model Architecture
+
+A shared CNN processes the three numbered suits, and a Transformer combines tile, history, and game-context tokens. The unified policy scores concrete legal actions, including discard mode, red-tile choices, meld combinations, and joint riichi-and-discard candidates. A scalar value head reads the same state representation for PPO. The model has 1,416,066 parameters.
+
+[Architecture, input features, and network diagram](docs/model-architecture.md)
+
+## Technical Design and Comparison with Mortal
+
+Mortal v4 masks a fixed 46-slot Q-vector and decodes the chosen action label. MahjongAI scores a state-dependent list of legal candidates. Mortal's stable vocabulary simplifies batching and delegates some variants to a rules-based decoder. MahjongAI can score those variants individually when they are legal. Their relative compute and sample efficiency remain open empirical questions.
+
+[Source-pinned comparison, examples, and action diagram](docs/mortal-comparison.md)
+
+## Imitation Learning
+
+PD2 distills Mortal-S42 by comparing teacher probability to the total student probability within each corresponding action group. PD2-1K and PD2-10K reached 87.17% and 93.97% validation group agreement, respectively. In 1,000 greedy matches per student against three Mortal-S42 opponents, their average ranks were 2.668 and 2.610. Teacher agreement and match performance measure different outcomes.
+
+[Training and validation curves, split sizes, and greedy and stochastic results](docs/imitation-learning.md)
 
 ## Basic Skill Benchmark
 
@@ -22,9 +40,11 @@ MahjongAI studies how agents learn to play four-player Riichi Mahjong and how to
 
 ## Curriculum Learning
 
-**Pilot training and evaluations complete.** Several curricula trained policies from scratch and were tracked against the same Basic Skill Benchmark. One continuation raised both aggregate benchmark metrics, while a separate continuation lowered both. The later continuation also finished slightly worse in its matched 100-game Mortal-S42 comparison.
+**Pilot training and evaluations complete.** The win-to-win-and-call trajectory used three learning seats and one fixed opponent. Its continuation raised both pooled Basic Skill Benchmark metrics. The multi-skill-to-call-focused trajectory used four-seat self-play and a higher continuation learning rate. Its continuation lowered both metrics and finished slightly worse in the matched 100-game Mortal-S42 evaluation.
 
-**Ongoing research.** Comparisons against standard PPO account for cumulative learner decisions. Differences in episode scope, rewards, and evaluation checkpoints limit conclusions about sample efficiency and playing strength.
+**Ongoing research.** Comparisons use cumulative learner decisions. Differences in the training protocols limit conclusions about the effect of curriculum design.
+
+[Curriculum stages, decision budgets, and match results](docs/curriculum-learning.md)
 
 ## Actor–Critic Evaluation
 
