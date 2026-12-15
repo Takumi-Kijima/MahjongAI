@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Technical comparison with Mortal](mortal-comparison.md)
 
-MahjongAI encodes the acting player's view once and scores a list of legal actions with a single shared policy head. The same state encoder supports a scalar value head for reinforcement learning. The architecture below is the concrete-action model used in the reported PD2 and PPO experiments.
+MahjongAI encodes the acting player's view once and scores a list of legal actions with a single shared policy head. The same state encoder supports a scalar value head for reinforcement learning. The diagram and initial sections describe the Baseline used in the reported PD2 and PPO experiments.
 
 ![Model diagram showing the tile CNN, honor projection, global MLP, and history embeddings feeding a four-layer Transformer, with separate concrete-policy and scalar value outputs.](../figures/concrete-model-architecture.svg)
 
@@ -47,3 +47,22 @@ Riichi can be represented as a joint candidate with a specific discard. If the s
 The imitation model retains the value head with its parameters frozen. It trains 1,415,937 parameters with grouped supervision on the actor's probabilities. The PPO trainer unfreezes the value head and uses it to predict the return under the current policy. Actor and critic update the shared encoder. The policy uses a categorical distribution over legal candidates and PPO's clipped objective on sampled rollouts. This design supports both imitation initialization and independent runs from scratch. The reported scratch runs initialized the actor and encoder randomly and started the critic at zero.
 
 Curriculum learning changes how rollout starting states are sampled. It reuses the same state encoder, concrete action scorer, and PPO value head. The curriculum runs in the report use score-change rewards within the hand. [Imitation learning](imitation-learning.md) · [Curriculum learning](curriculum-learning.md)
+
+## Knowledge-Augmented Model
+
+The Knowledge variant supplies rule-derived features computed from the acting player's hand, public events, and legal actions. These features describe hand progress, available improvement tiles, wait-dependent scores, furiten, and genbutsu. Unseen-tile counts represent tiles the player has yet to observe. They can include tiles in opponents' hands or the dead wall.
+
+| Input or component | Baseline | Knowledge |
+| --- | ---: | ---: |
+| Tile features | 34 × 19 | 34 × 68 |
+| Global features | 17 | 43 |
+| Current-hand history | Up to 192 × 9 | Up to 192 × 9 |
+| Features per legal candidate | 8 | 819 |
+| Shared state encoder parameters | 1,255,552 | 1,271,424 |
+| Concrete policy parameters | 160,385 | 264,193 |
+| Value head parameters | 129 | 129 |
+| **Total parameters** | **1,416,066** | **1,535,746** |
+
+Four bias-free input projections feed the numbered-tile CNN, honor-tile projection, global MLP, and hidden layer of the action scorer. The Transformer remains 128 wide with four layers and four attention heads. The policy scores the same concrete legal candidates and uses the same masking rule. The original value head and training objectives apply to both variants.
+
+Implementation checks covered the consistency of live and replay features, hand scoring, and the use of public information. The paired PD2-1K experiment will measure sample efficiency, compute cost, and match performance. The comparison has yet to produce results.

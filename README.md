@@ -2,13 +2,15 @@
 
 MahjongAI studies how agents learn to play four-player Riichi Mahjong and how to measure that learning. The project compares imitation learning, reinforcement learning from scratch, and curriculum learning in a game with hidden information, chance, and placement-based incentives. A shared CNN–Transformer model scores concrete legal actions and provides a value estimate for reinforcement learning.
 
-**Research status · December 13, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Advanced Strategic Decision Benchmark is planned, and controlled comparisons of learning efficiency remain open.
+**Research status · December 14, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Knowledge-Augmented Model passed implementation checks. Its controlled comparison with the Baseline is planned. The Advanced Strategic Decision Benchmark remains planned.
 
 [Research results and learning curves](docs/research-progress.md)
 
 ## Model Architecture
 
 A shared CNN processes the three numbered suits, and a Transformer combines tile, history, and game-context tokens. The unified policy scores concrete legal actions, including discard mode, red-tile choices, meld combinations, and joint riichi-and-discard candidates. A scalar value head reads the same state representation for PPO. The model has 1,416,066 parameters.
+
+The **Knowledge-Augmented Model** provides rule-derived inputs such as shanten, available improvement tiles, wait scores, and furiten. It uses the same Transformer, concrete-action policy, and value head. The variant has 1,535,746 parameters. The paired PD2-1K comparison will measure learning efficiency and match performance across five seeds per variant.
 
 [Architecture, input features, and network diagram](docs/model-architecture.md)
 
