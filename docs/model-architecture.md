@@ -65,4 +65,4 @@ The Knowledge variant supplies rule-derived features computed from the acting pl
 
 Four bias-free input projections feed the numbered-tile CNN, honor-tile projection, global MLP, and hidden layer of the action scorer. The Transformer remains 128 wide with four layers and four attention heads. The policy scores the same concrete legal candidates and uses the same masking rule. The original value head and training objectives apply to both variants.
 
-Implementation checks covered the consistency of live and replay features, hand scoring, and the use of public information. The paired PD2-1K experiment will measure sample efficiency, compute cost, and match performance. The comparison has yet to produce results.
+Implementation checks covered the consistency of live and replay features, hand scoring, and the use of public information. The paired PD2-1K experiment measures learning curves, compute cost, and match performance across five seeds per variant. [PD2-1K comparison results](knowledge-pd2-results.md)

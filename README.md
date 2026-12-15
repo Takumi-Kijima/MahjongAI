@@ -2,7 +2,7 @@
 
 MahjongAI studies how agents learn to play four-player Riichi Mahjong and how to measure that learning. The project compares imitation learning, reinforcement learning from scratch, and curriculum learning in a game with hidden information, chance, and placement-based incentives. A shared CNN–Transformer model scores concrete legal actions and provides a value estimate for reinforcement learning.
 
-**Research status · December 14, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Knowledge-Augmented Model passed implementation checks. Its controlled comparison with the Baseline is planned. The Advanced Strategic Decision Benchmark remains planned.
+**Research status · December 15, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Knowledge-Augmented Model has been compared with the Baseline in a paired five-seed PD2-1K experiment. The Advanced Strategic Decision Benchmark remains planned.
 
 [Research results and learning curves](docs/research-progress.md)
 
@@ -10,7 +10,7 @@ MahjongAI studies how agents learn to play four-player Riichi Mahjong and how to
 
 A shared CNN processes the three numbered suits, and a Transformer combines tile, history, and game-context tokens. The unified policy scores concrete legal actions, including discard mode, red-tile choices, meld combinations, and joint riichi-and-discard candidates. A scalar value head reads the same state representation for PPO. The model has 1,416,066 parameters.
 
-The **Knowledge-Augmented Model** provides rule-derived inputs such as shanten, available improvement tiles, wait scores, and furiten. It uses the same Transformer, concrete-action policy, and value head. The variant has 1,535,746 parameters. The paired PD2-1K comparison will measure learning efficiency and match performance across five seeds per variant.
+The **Knowledge-Augmented Model** provides rule-derived inputs such as shanten, available improvement tiles, wait scores, and furiten. It uses the same Transformer, concrete-action policy, and value head. The variant has 1,535,746 parameters.
 
 [Architecture, input features, and network diagram](docs/model-architecture.md)
 
@@ -25,6 +25,8 @@ Mortal v4 masks a fixed 46-slot Q-vector and decodes the chosen action label. Ma
 PD2 distills Mortal-S42 by comparing teacher probability to the total student probability within each corresponding action group. PD2-1K and PD2-10K reached 87.17% and 93.97% validation group agreement, respectively. In 1,000 greedy matches per student against three Mortal-S42 opponents, their average ranks were 2.668 and 2.610. Teacher agreement and match performance measure different outcomes.
 
 [Training and validation curves, split sizes, and greedy and stochastic results](docs/imitation-learning.md)
+
+[Five-seed Knowledge comparison, source-disjoint learning curves, and Mortal-S42 results](docs/knowledge-pd2-results.md)
 
 ## Basic Skill Benchmark
 
