@@ -66,3 +66,74 @@ Each independent learner would maintain its own actor, critic, and optimizer. In
 Evaluation would include external opponents such as Mortal-S42, cross-play across four-player policy combinations and balanced seats, behavioral diversity, non-transitive strategic relationships, performance against historical policies, and learning stability. Comparisons should account for total learner decisions, per-policy experience, and computational cost. Strategic diversity and improved strength are hypotheses, not established outcomes.
 
 Relevant frameworks include fictitious self-play, policy-space response oracles (PSRO), league training, and competitive coevolution. The broader question is whether population-based training improves learning in multiplayer imperfect-information games. This direction is separate from the current critic-pretraining and curriculum-learning experiments.
+
+## Research roadmap: efficient reinforcement learning after distillation
+
+**Updated December 17, 2026.** The main research question is how to improve a compact imitation-trained agent using limited additional experience and computational resources, rather than simply maximizing strength with unrestricted self-play.
+
+### Current experimental status
+
+- Knowledge PD2-10K is complete: preliminary average rank 2.547 against three Mortal-S42 opponents over 1,000 games. See the [PD2 comparison](knowledge-pd2-results.md) for results and the single-seed limitation.
+- A pilot linear critic warm-up with a frozen imitation-trained actor and encoder is complete. More expressive critics and their effect on subsequent RL remain to be tested.
+- Miai B/H integration and legality checks have been completed. Direct comparisons with Mortal-S42, Miai self-play, and distillation into the compact Knowledge model are underway; final results are not yet available.
+- Miai provides masked policy probabilities, whereas Mortal PD2 uses a teacher distribution constructed from Q-values. Cross-teacher comparisons therefore also differ in the target distribution and potentially the distribution of visited states.
+
+### 1. Critic architecture and warm-up
+
+Compare linear, shallow MLP, raw global-feature, combined contextual/global-feature, and critic-specific Transformer architectures. Reuse held-out, game-disjoint rollouts for initial value prediction comparisons. Compare against simple score/rank/round baselines and report MSE, explained variance, calibration and errors by game stage.
+
+Warm up the critic on returns from a fixed imitation-trained policy without changing its actor or shared encoder. Then compare otherwise identical PPO runs with and without critic warm-up. Improved return prediction alone does not establish improved policy learning.
+
+Investigate centralized training with privileged critics that can access hidden hands and, in separately defined conditions, remaining wall information. Distinguish concealed tile composition from the exact future draw order. Compare scalar and joint four-player value predictions, with a zero-sum constraint only where the reward definition and synchronized targets justify it. Consider action-conditioned Q-critics and VRPO as later comparisons, rather than changing all components simultaneously.
+
+### 2. Auxiliary prediction heads with privileged supervision
+
+Train prediction heads from the actor's observable information and use simulator-only hidden information to generate supervised targets. No hidden hand or wall information should enter the deployed actor or prediction heads at inference time.
+
+| Prediction | Candidate target |
+| --- | --- |
+| Tile-specific immediate deal-in danger | Legal ron eligibility for each relevant tile and opponent, including red-five variants, furiten and yaku conditions |
+| Deal-in loss | Point loss conditional on a legal winning claim, with appropriate settlement rules |
+| Opponent tenpai, shanten and waits | Actual opponent hand state |
+| Opponent hand composition | Counts or distributions over concealed tiles |
+| Live-wall belief | Actual remaining tile counts, with a precise definition of the wall and dead wall |
+| Hand win/deal-in probability | Observed eventual hand outcome |
+| Expected hand score change | Observed hand settlement / score-change distribution |
+| Final placement | Four-class probability distribution; expected rank derived from it |
+| Final score | Observed final score or its distribution |
+
+The distinction between immediate ron eligibility and actual claim probability matters: a player may legally pass. The probability of at least one opponent claiming ron should not be computed by assuming independent opponents without validation. Labels should respect the legality and semantics of each hypothetical action, including red tiles and special winning situations.
+
+Use tile tokens for danger and wall predictions, global tokens for state-level predictions, and action representations for action-conditioned outcome predictions. Compare simple linear/MLP heads before introducing a larger decoder. Hidden-state labels are available for many unchosen tile actions, but realized hand outcomes and final ranks are observed only for executed trajectories. Counterfactual outcome predictions need suitable additional rollouts or justified value estimation.
+
+Compare (A) no auxiliary heads, (B) heads trained on detached/frozen actor representations, and (C) heads with gradients into the actor encoder. Cross these with ordinary versus privileged critics when feasible. This separates analysis functionality from representation-learning effects. Keep the RL reward unchanged in the primary comparison. Measure predictive calibration as well as policy strength, learning speed, and supervision-generation cost. Miai's Outcome Decoder is architectural inspiration, not evidence that its own actor is trained with these auxiliary losses.
+
+### 3. Efficient curriculum-based fine-tuning
+
+Start from a strong distilled checkpoint and use skill diagnostics to choose targeted training starts, including advanced strategic decisions where the basic benchmark is already near ceiling. Compare imitation only, ordinary self-play PPO, curriculum RL, and a curriculum/self-play combination, with matched starting policies and rewards. Keep curriculum-development data separate from final benchmark and match evaluation data.
+
+Report actual learner decisions, environment steps, complete games, wall-clock and GPU time, data-generation cost, and inference cost. Account for teacher-data generation separately from incremental RL and do not claim total training savings relative to Miai without its original training budget. Evaluate fixed external opponents, held-out positions and learning stability across seeds. The proposed efficiency benefit is a hypothesis.
+
+### 4. Evolutionary selection and strategic diversity
+
+Extend the population-based self-play plan above with periodic selection: train four independent policies, evaluate them, and replace a poorly performing individual with a copy of a strong individual. Initially keep hyperparameters and rewards fixed, so selection can be distinguished from population-based hyperparameter optimization. Preserve old checkpoints, avoid selecting on noisy short match samples, and specify optimizer-state handling at replacement.
+
+A second variant should preserve strong but behaviorally distinct policies: open-call-oriented, closed-hand-oriented, dama-oriented, offensive, defensive, and balanced styles. Quality-diversity or niche-based selection could retain strong representatives rather than allowing one lineage to dominate the population. Prefer initially using the same competitive reward for all agents rather than rewarding particular actions such as calling. Measure style on both common fixed positions and balanced matches; raw call and deal-in rates depend on opponents and game circumstances.
+
+Compare shared-policy self-play, independent four-policy self-play, periodic replacement, and diversity-preserving selection. Historical-opponent pools and hyperparameter mutations can be separate later ablations. Account for both total experience and per-policy experience, and test generalization against fixed Mortal/Miai opponents and historical policies.
+
+### 5. Rule- and reward-conditioned policies
+
+Explore a single policy conditioned on explicit rule features and a reward vector, rather than separately training a model for every rule set. Candidate inputs include uma, oka, starting/return points, raw-score and rank reward weights, red-five counts, nagashi mangan, individual abortive-draw rules, multiple-ron handling, scoring conventions, continuation and termination rules.
+
+First vary the reward definition while keeping the environment dynamics fixed. Then extend to actual rule changes only when the simulator, legal-action generation, scoring and knowledge features correctly implement them. Compare specialized policies, a shared conditioned policy, held-out rule/reward combinations and limited fine-tuning. Distinguish interpolation over reward weights from generalization to unseen game mechanics.
+
+### Suggested execution order
+
+1. Complete the running Miai evaluations and distillation experiments.
+2. Compare critic architectures using existing rollouts, then establish a reproducible ordinary PPO fine-tuning baseline and warm-up ablation.
+3. Test privileged supervision and auxiliary prediction heads, and curriculum fine-tuning as separately controlled improvements.
+4. Explore independent-policy populations, evolutionary replacement and quality-diversity.
+5. Explore conditional rules and reward generalization.
+
+This ordering is provisional. All proposed methods remain unvalidated unless explicitly identified as completed above. Pilot experiments may use one seed; substantive claims require multiple independent training seeds, uncertainty estimates and controlled comparisons. The project can use a common compact agent as an experimental platform while keeping benchmark, sample-efficiency and strategic-diversity research questions distinct.
