@@ -48,3 +48,21 @@ A separate 1,000-game-per-mode evaluation of the larger PD2-10K imitation model 
 In the multi-skill-to-call-focused trajectory’s paired 100-game self-play evaluations, win rate moved from 12.53% to 14.06%, deal-in rate from 7.43% to 9.23%, and draw rate from 51.09% to 43.77%. Win and deal-in rates use seat-hands and draw rate uses hands. Because all four seats use the same policy in a self-play run, these statistics characterize behavior within that run. The fixed-opponent results above provide the direct comparison against Mortal-S42.
 
 Complete offline replay galleries were verified for self-play and fixed-opponent evaluations. The viewer supports event-by-event inspection from each seat of a finished match.
+
+## Future research: Population-based self-play
+
+**Planned (December 17, 2026); not yet implemented or evaluated.** Shared-policy self-play may produce common strategic weaknesses and limit exposure to diverse opponents. We plan to investigate competitive coevolution, in which independently learning policies discover and respond to each other's weaknesses. The hypothesis is that this interaction may encourage strategic diversity and robustness without explicitly assigning different rewards or play styles to the agents.
+
+Candidate comparisons:
+
+- Single shared-policy self-play (control).
+- One learning policy with a pool of historical checkpoints.
+- Two independently learning policies.
+- Four independently learning policies.
+- Multiple learning policies with a pool of historical checkpoints.
+
+Each independent learner would maintain its own actor, critic, and optimizer. Initial policies may be copies of the same imitation-trained checkpoint or different trained policies. Reward definitions should be held constant in the primary comparison. Rollout policies should remain fixed during each collection phase, and each PPO update should use the corresponding learner's own on-policy experience.
+
+Evaluation would include external opponents such as Mortal-S42, cross-play across four-player policy combinations and balanced seats, behavioral diversity, non-transitive strategic relationships, performance against historical policies, and learning stability. Comparisons should account for total learner decisions, per-policy experience, and computational cost. Strategic diversity and improved strength are hypotheses, not established outcomes.
+
+Relevant frameworks include fictitious self-play, policy-space response oracles (PSRO), league training, and competitive coevolution. The broader question is whether population-based training improves learning in multiplayer imperfect-information games. This direction is separate from the current critic-pretraining and curriculum-learning experiments.
