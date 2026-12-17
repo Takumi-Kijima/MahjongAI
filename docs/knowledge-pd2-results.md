@@ -69,3 +69,27 @@ Win, deal-in, open-call and riichi rates use learner seat-rounds. Average win po
 | Peak reserved GPU memory (MiB) | 1,462.40 ± 20.17 | 1,483.20 ± 37.86 |
 
 Training used NVIDIA L40S GPUs on shared nodes. GPU job time includes dataset preparation, validation, and checkpointing. The CUDA-event interval spans each optimization region. GPU memory peaks are from the training process.
+
+## PD2-10K extension (December 17, 2026)
+
+The knowledge-augmented model was also trained using 10,000 teacher games. The final Knowledge PD2-10K run completed 29,687,210 optimized decisions. The 10K comparison uses one model seed per condition and is preliminary; the 1K reference is the five-seed mean reported above.
+
+| Metric | Baseline PD2-10K | Knowledge PD2-10K | Knowledge PD2-1K (mean) |
+| --- | ---: | ---: | ---: |
+| Training KL | 0.01981 | 0.01613 | 0.04218 |
+| Validation KL | 0.01515 | 0.01297 | 0.03961 |
+| Teacher group agreement | 93.97% | 94.27% | 89.51% |
+| Concrete argmax agreement | 93.94% | 94.22% | 89.50% |
+| Basic benchmark accuracy (all 1,269 cases) | 100.00% | 100.00% | 100.00% |
+| Correct-action probability (all 1,269 cases) | 96.72% | 96.82% | 96.15% |
+| Average rank vs. Mortal-S42 | 2.610 | 2.547 | 2.630 |
+| Average final points | 23,494.3 | 24,494.8 | 23,757.5 |
+| Win rate | 20.38% | 20.95% | 20.95% |
+| Deal-in rate | 13.49% | 12.47% | 13.84% |
+| Measured training-loop time (minutes) | 86.16 | 85.06 | 10.63 |
+
+Both 10K variants scored 100% accuracy on the common 1,127 benchmark cases whose source games were excluded from training. The match evaluation used 1,000 games per model against three Mortal-S42 opponents, with common game seeds and balanced seats.
+
+The Knowledge PD2-10K L40S job took 95 minutes 23 seconds, with peak allocated GPU memory of 1,059.51 MiB and peak reserved memory of 1,560 MiB. Comparable peak memory measurements for the earlier 10K baseline are unavailable. Training-loop time excludes feature preparation and should not be interpreted as total pipeline cost.
+
+These preliminary results suggest improved imitation fidelity and match performance with knowledge features at the larger data scale. The rank difference of 0.063 and deal-in-rate difference of 1.02 percentage points are descriptive; statistical significance and robustness across training seeds have not yet been established.
