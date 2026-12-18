@@ -28,10 +28,25 @@ The following evaluations used the same 1,000-game schedule, with one greedy mod
 
 Both 10K students reached 100% greedy accuracy on the provisional fixed basic-skill cohort. Those scores characterize the fixed cohort. Strategic performance is evaluated separately. The single-seed imitation runs and finite match evaluations limit conclusions about general improvement or differences between teachers.
 
+
+### Completed fixed-policy critic comparison
+
+Both critic architectures were trained on the same frozen-policy self-play data and evaluated on independent held-out games. The validation target is the Monte Carlo return under the PPO reward convention, expressed in units of 10,000 points. The actor and shared encoder tensors were unchanged, and the observed-input actor logits were bitwise identical after fitting.
+
+| Critic | Validation MSE | MAE (points) | RMSE (points) | Explained variance | Pearson correlation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training-mean constant | 9.6328 | 26,520 | 31,037 | 0.0000 | — |
+| Random linear | 9.6031 | 26,417 | 30,989 | 0.0037 | 0.0612 |
+| Random MLP | 9.6340 | 26,524 | 31,039 | -0.0001 | -0.0127 |
+| Fitted linear (epoch 19) | 8.0947 | 22,619 | 28,451 | 0.1597 | 0.3998 |
+| Fitted MLP (epoch 2) | 8.0909 | 22,537 | 28,444 | 0.1602 | 0.4006 |
+
+Both fitted heads reduced held-out error relative to the constant and initial heads. The MLP achieved the smallest validation MSE and was selected for the paired PPO runs. Its numerical advantage over the fitted linear head was small, and PPO results are pending.
+
 ## Ongoing work
 
 The 10K student evaluations are being extended to 10,000 games with paired match seeds and balanced seating. The larger sample will support confidence intervals for mean rank and paired comparisons.
 
-A separate actor-critic study starts with the final Miai H Knowledge 10K policy. A linear value head and a shallow MLP value head are fitted to Monte Carlo returns from the same fixed-policy self-play data, with the actor and shared encoder frozen. The selected critic architecture is used in paired four-seat PPO runs that differ in whether the critic has been pretrained. The study will evaluate held-out return prediction, learning stability, fixed basic-skill metrics and greedy match performance. These experiments are underway, and improvement from critic warm-up remains an empirical question.
+A separate actor-critic study starts with the final Miai H Knowledge 10K policy. Following the completed critic comparison, the selected MLP architecture is used in paired four-seat PPO runs that differ in whether the critic has been pretrained. The study will evaluate held-out return prediction, learning stability, fixed basic-skill metrics and greedy match performance. These experiments are underway, and improvement from critic warm-up remains an empirical question.
 
 The Miai weights, derived weights, teacher data and internal training materials are kept in the research environment. The [Miai Model License 1.0](https://github.com/nanomena/mikiri/releases/download/v2612/MODEL-LICENSE.txt) applies to the original and derivative weights.
