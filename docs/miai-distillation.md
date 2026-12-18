@@ -43,9 +43,19 @@ Both critic architectures were trained on the same frozen-policy self-play data 
 
 Both fitted heads reduced held-out error relative to the constant and initial heads. The MLP achieved the smallest validation MSE and was selected for the paired PPO runs. Its numerical advantage over the fitted linear head was small, and PPO results are pending.
 
-## Ongoing work
+### Completed extended match evaluation
 
-The 10K student evaluations are being extended to 10,000 games with paired match seeds and balanced seating. The larger sample will support confidence intervals for mean rank and paired comparisons.
+The B and H 10K students each completed 10,000 greedy games against three Mortal-S42 opponents, using the same game seeds and balanced seating. The original 1,000 games were retained and 9,000 games were added per student.
+
+| Policy | Mean rank | 95% confidence interval |
+| --- | ---: | ---: |
+| Knowledge, Miai B 10K | 2.4912 | [2.4693, 2.5130] |
+| Knowledge, Miai H 10K | 2.5053 | [2.4838, 2.5260] |
+| Paired difference (H − B) | +0.0141 | [−0.0126, +0.0410] |
+
+Intervals use 10,000 nonparametric bootstrap resamples of matched games. Lower rank is better. The paired interval includes zero, so this evaluation does not establish a difference between the students in mean rank. The comparison concerns these two trained checkpoints.
+
+## Ongoing work
 
 A separate actor-critic study starts with the final Miai H Knowledge 10K policy. Following the completed critic comparison, the selected MLP architecture is used in paired four-seat PPO runs that differ in whether the critic has been pretrained. The study will evaluate held-out return prediction, learning stability, fixed basic-skill metrics and greedy match performance. These experiments are underway, and improvement from critic warm-up remains an empirical question.
 
