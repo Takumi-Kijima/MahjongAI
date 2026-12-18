@@ -2,7 +2,7 @@
 
 MahjongAI studies how agents learn to play four-player Riichi Mahjong and how to measure that learning. The project compares imitation learning, reinforcement learning from scratch, and curriculum learning in a game with hidden information, chance, and placement-based incentives. A shared CNN–Transformer model scores concrete legal actions and provides a value estimate for reinforcement learning.
 
-**Research status · December 15, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Knowledge-Augmented Model has been compared with the Baseline in a paired five-seed PD2-1K experiment. The Advanced Strategic Decision Benchmark remains planned.
+**Research status · December 18, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Knowledge-Augmented Model has been compared with the Baseline in a paired five-seed PD2-1K experiment. Miai B/H distillation at 1K and 10K and the corresponding 1,000-game evaluations are complete. The larger match and critic warm-up studies are underway. The Advanced Strategic Decision Benchmark remains planned.
 
 [Research results and learning curves](docs/research-progress.md)
 
@@ -27,6 +27,8 @@ PD2 distills Mortal-S42 by comparing teacher probability to the total student pr
 [Training and validation curves, split sizes, and greedy and stochastic results](docs/imitation-learning.md)
 
 [Five-seed Knowledge comparison, source-disjoint learning curves, and Mortal-S42 results](docs/knowledge-pd2-results.md)
+
+[Completed Miai B/H distillation evaluations and ongoing critic warm-up study](docs/miai-distillation.md)
 
 ## Basic Skill Benchmark
 
