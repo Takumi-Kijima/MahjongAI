@@ -73,9 +73,11 @@ Relevant frameworks include fictitious self-play, policy-space response oracles 
 
 ### Current experimental status
 
+Status reconciled with the December 18, 2026 experiment reports. For onboarding and artifact availability, see [reproducibility and implementation handoff](reproducibility.md).
+
 - Knowledge PD2-10K is complete: preliminary average rank 2.547 against three Mortal-S42 opponents over 1,000 games. See the [PD2 comparison](knowledge-pd2-results.md) for results and the single-seed limitation.
-- A pilot linear critic warm-up with a frozen imitation-trained actor and encoder is complete. More expressive critics and their effect on subsequent RL remain to be tested.
-- Miai B/H integration and legality checks have been completed. Direct comparisons with Mortal-S42, Miai self-play, and distillation into the compact Knowledge model are underway; final results are not yet available.
+- The frozen-policy linear and MLP critic comparison is complete; both fitted critics reduced held-out prediction error, and the MLP was chosen for paired PPO runs. The effect of warm-up on PPO remains to be tested. See the [Miai critic comparison](miai-distillation.md).
+- Miai B/H integration, 1K and 10K distillation, the 1,000-game evaluations, and the paired 10,000-game student evaluation are complete. The extended match comparison did not establish a mean-rank difference between the two evaluated students. See the [Miai results](miai-distillation.md) for protocols and limitations.
 - Miai provides masked policy probabilities, whereas Mortal PD2 uses a teacher distribution constructed from Q-values. Cross-teacher comparisons therefore also differ in the target distribution and potentially the distribution of visited states.
 
 ### 1. Critic architecture and warm-up
@@ -130,8 +132,8 @@ First vary the reward definition while keeping the environment dynamics fixed. T
 
 ### Suggested execution order
 
-1. Complete the running Miai evaluations and distillation experiments.
-2. Compare critic architectures using existing rollouts, then establish a reproducible ordinary PPO fine-tuning baseline and warm-up ablation.
+1. Use the [completed Miai evaluations and distillation results](miai-distillation.md) as the starting reference for subsequent fine-tuning studies.
+2. Build on the completed frozen-policy critic architecture comparison and evaluate ordinary PPO fine-tuning against the warm-up ablation.
 3. Test privileged supervision and auxiliary prediction heads, and curriculum fine-tuning as separately controlled improvements.
 4. Explore independent-policy populations, evolutionary replacement and quality-diversity.
 5. Explore conditional rules and reward generalization.

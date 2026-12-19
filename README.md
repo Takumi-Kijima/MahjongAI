@@ -2,7 +2,19 @@
 
 MahjongAI studies how agents learn to play four-player Riichi Mahjong and how to measure that learning. The project compares imitation learning, reinforcement learning from scratch, and curriculum learning in a game with hidden information, chance, and placement-based incentives. A shared CNN–Transformer model scores concrete legal actions and provides a value estimate for reinforcement learning.
 
-**Research status · December 18, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Knowledge-Augmented Model has been compared with the Baseline in a paired five-seed PD2-1K experiment. Miai B/H distillation at 1K and 10K and the corresponding 1,000-game evaluations are complete. The larger match and critic warm-up studies are underway. The Advanced Strategic Decision Benchmark remains planned.
+## Start here
+
+**This is the public research documentation repository, not yet a runnable implementation.** It contains the architecture, experiment summaries, figures and research roadmap. The training and evaluation code, datasets and model checkpoints are not included in this repository.
+
+| If you want to... | Start with |
+| --- | --- |
+| Understand the agent and action representation | [Model architecture](docs/model-architecture.md), [comparison with Mortal](docs/mortal-comparison.md) |
+| Review results and identify open questions | [Research progress and roadmap](docs/research-progress.md) |
+| Understand supervised training | [Mortal PD2](docs/imitation-learning.md), [Knowledge-Augmented comparison](docs/knowledge-pd2-results.md), [Miai distillation](docs/miai-distillation.md) |
+| Understand reinforcement learning experiments | [Curriculum learning](docs/curriculum-learning.md), [actor–critic and baseline results](docs/research-progress.md) |
+| Make a contribution or continue the research | [Contributor guide](CONTRIBUTING.md), [reproducibility and implementation handoff](docs/reproducibility.md) |
+
+**Research status · December 18, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Knowledge-Augmented Model has been compared with the Baseline in a paired five-seed PD2-1K experiment. Miai B/H distillation at 1K and 10K and the corresponding 1,000-game evaluations are complete. The paired 10,000-game Miai student evaluation and frozen-policy critic architecture comparison are complete. The paired PPO critic warm-up study remains underway. The Advanced Strategic Decision Benchmark remains planned.
 
 [Research results and learning curves](docs/research-progress.md)
 
@@ -28,7 +40,7 @@ PD2 distills Mortal-S42 by comparing teacher probability to the total student pr
 
 [Five-seed Knowledge comparison, source-disjoint learning curves, and Mortal-S42 results](docs/knowledge-pd2-results.md)
 
-[Completed Miai B/H distillation evaluations and ongoing critic warm-up study](docs/miai-distillation.md)
+[Miai B/H distillation, extended match evaluation, and ongoing critic warm-up study](docs/miai-distillation.md)
 
 ## Basic Skill Benchmark
 
@@ -66,4 +78,4 @@ PD2 distills Mortal-S42 by comparing teacher probability to the total student pr
 
 ## Public Materials
 
-This repository update contains the research overview, aggregate results, and pooled learning curves. Benchmark specifications, position-selection rules, curriculum schedules, training implementations, model weights, datasets, and internal experiment records remain with the research materials.
+This repository contains the research overview, aggregate results, and pooled learning curves. Benchmark specifications, position-selection rules, curriculum schedules, training implementations, model weights, datasets, and internal experiment records remain with the research materials. See the [reproducibility and implementation handoff](docs/reproducibility.md) for the current availability of artifacts and what is needed to reproduce an experiment. Do not assume a reported experiment can be run from a public clone alone.
