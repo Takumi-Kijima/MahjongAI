@@ -14,7 +14,7 @@ MahjongAI studies how agents learn to play four-player Riichi Mahjong and how to
 | Understand reinforcement learning experiments | [Curriculum learning](docs/curriculum-learning.md), [actor–critic and baseline results](docs/research-progress.md) |
 | Make a contribution or continue the research | [Contributor guide](CONTRIBUTING.md), [reproducibility and implementation handoff](docs/reproducibility.md) |
 
-**Research status · December 18, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Knowledge-Augmented Model has been compared with the Baseline in a paired five-seed PD2-1K experiment. Miai B/H distillation at 1K and 10K and the corresponding 1,000-game evaluations are complete. The paired 10,000-game Miai student evaluation and frozen-policy critic architecture comparison are complete. The paired PPO critic warm-up study remains underway. The Advanced Strategic Decision Benchmark remains planned.
+**Research status · December 18, 2026.** The Basic Skill Benchmark pilot, standard and curriculum training runs, actor–critic diagnostics, and fixed-opponent and self-play evaluations produced results. The Knowledge-Augmented Model has been compared with the Baseline in a paired five-seed PD2-1K experiment. Miai B/H distillation at 1K and 10K and the corresponding 1,000-game evaluations are complete. The paired 10,000-game Miai student evaluation and frozen-policy critic architecture comparison are complete. The paired PPO critic warm-up study remains underway. The Advanced Strategic Decision Benchmark is under active development, with completed pilot evaluations and ongoing refinement and validation.
 
 [Research results and learning curves](docs/research-progress.md)
 
@@ -50,7 +50,7 @@ PD2 distills Mortal-S42 by comparing teacher probability to the total student pr
 
 ## Advanced Strategic Decision Benchmark
 
-**Planned.** This benchmark is intended to test strategic and placement-sensitive decisions under uncertainty. The evaluation design and answer validation remain open. The project has yet to report validated scores.
+**Active development; pilot evaluations complete.** This benchmark evaluates strategic and placement-sensitive decisions under uncertainty, complementing the Basic Skill Benchmark and full-game performance evaluations. Controlled scenario families have been constructed and tested with multiple Mahjong agents. The current work focuses on refining the scenario selection, validating decision references, and preparing the benchmark for research release. The final dataset and benchmark results have not yet been publicly released.
 
 ## Reinforcement Learning from Scratch
 
