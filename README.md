@@ -50,7 +50,7 @@ PD2 distills Mortal-S42 by comparing teacher probability to the total student pr
 
 ## Advanced Strategic Decision Benchmark
 
-**Active development; pilot evaluations complete.** This benchmark evaluates strategic and placement-sensitive decisions under uncertainty, complementing the Basic Skill Benchmark and full-game performance evaluations. Controlled scenario families have been constructed and tested with multiple Mahjong agents. The current work focuses on refining the scenario selection, validating decision references, and preparing the benchmark for research release. The final dataset and benchmark results have not yet been publicly released.
+**Active development; pilot evaluations complete.** This benchmark evaluates strategic and placement-sensitive decisions under uncertainty, complementing the Basic Skill Benchmark and full-game performance evaluations. Controlled scenario families have been constructed and tested with multiple Mahjong agents. Pilot evaluations have already identified specific strategic decision-making weaknesses in strong Mahjong agents, highlighting limitations that aggregate full-game performance alone may not reveal. The current work focuses on refining the scenario selection, validating decision references, and preparing the benchmark for research release. The final dataset and benchmark results have not yet been publicly released.
 
 ## Reinforcement Learning from Scratch
 
